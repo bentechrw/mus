@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-sand-50 text-forest-950 font-sans antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-straw-500; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-forest-700 px-5 py-3 text-sm font-semibold text-sand-50 transition-colors hover:bg-forest-800 disabled:opacity-60;
+  }
+  .btn-straw {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-straw-400 px-5 py-3 text-sm font-semibold text-forest-950 transition-colors hover:bg-[#e2b84e];
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-current px-5 py-3 text-sm font-semibold transition-colors hover:bg-white/10;
+  }
+  .btn-wa {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#1a8f4c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#147a40];
+  }
+  .btn-sm { @apply px-3 py-2 text-xs; }
+  .field {
+    @apply block w-full rounded-lg border border-sand-300 bg-white px-3.5 py-2.5 text-sm text-forest-950 placeholder:text-forest-950/40 focus:border-forest-600;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-forest-900; }
+  .pill { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .pill-AVAILABLE { @apply bg-forest-100 text-forest-800; }
+  .pill-LIMITED { @apply bg-straw-400/25 text-bark-700; }
+  .pill-PRE_ORDER { @apply bg-sand-200 text-forest-900; }
+}

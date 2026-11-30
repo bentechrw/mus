@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+enum LivestockCategory {
+  PIG
+  RABBIT
+  CHICKEN
+}
+
+enum ListingStatus {
+  AVAILABLE
+  LIMITED
+  PRE_ORDER
+}
+
+enum InquiryCategory {
+  PIG
+  RABBIT
+  CHICKEN
+  MULTIPLE
+}
+
+enum BuyerType {
+  INDIVIDUAL
+  RETAILER
+  WHOLESALER
+  RESTAURANT_PROCESSOR
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  CLOSED
+}
+
+model LivestockListing {
+  id            String            @id @default(uuid())
+  title         String
+  category      LivestockCategory
+  description   String
+  unitType      String // e.g. "per head", "per kg", "per batch"
+  priceEstimate Int? // RWF, optional
+  availableQty  Int               @default(0)
+  status        ListingStatus     @default(AVAILABLE)
+  imageUrl      String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([category, status])
+}
+
+model TradeInquiry {
+  id         String          @id @default(uuid())
+  fullName   String
+  phone      String
+  email      String?
+  buyerType  BuyerType
+  category   InquiryCategory
+  quantity   String
+  targetDate DateTime?
+  notes      String?
+  status     InquiryStatus   @default(NEW)
+  createdAt  DateTime        @default(now())
+
+  @@index([status, createdAt])
+}
