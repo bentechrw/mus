@@ -11,7 +11,6 @@ export type SeedListing = {
   imageUrl: string | null;
 };
 
-// Prices are estimates in RWF - edit them in /admin.
 export const SEED_LISTINGS: SeedListing[] = [
   {
     title: "Weaner piglets (8-10 weeks)",

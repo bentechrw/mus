@@ -3,14 +3,7 @@ import Link from "next/link";
 import { deleteListing, logout, saveListing } from "@/app/actions/admin";
 import { StatusSelect } from "@/components/StatusSelect";
 import { LISTING_CATEGORIES, LISTING_STATUSES, INQUIRY_STATUSES } from "@/lib/constants";
-import {
-  BUYER_TYPE_LABELS,
-  CATEGORY_LABELS,
-  INQUIRY_STATUS_LABELS,
-  STATUS_LABELS,
-  formatDate,
-  formatPrice,
-} from "@/lib/labels";
+import { BUYER_TYPE_LABELS, CATEGORY_LABELS, INQUIRY_STATUS_LABELS, STATUS_LABELS, formatDate, formatPrice} from "@/lib/labels";
 import { prisma } from "@/lib/prisma";
 import { inquiryStatusSchema } from "@/lib/validation";
 import { buildWhatsAppUrl, inquiryRef, replyToBuyerMessage } from "@/lib/whatsapp";

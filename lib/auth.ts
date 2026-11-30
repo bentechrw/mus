@@ -1,4 +1,3 @@
-// Edge-safe (used by middleware): only Web Crypto, no Node APIs.
 export const ADMIN_COOKIE = "mb_admin";
 
 async function sha256(text: string): Promise<string> {

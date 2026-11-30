@@ -7,11 +7,19 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-guard";
 import { ADMIN_COOKIE, passwordMatches, sessionToken } from "@/lib/auth";
 import { inquiryStatusSchema, listingSchema } from "@/lib/validation";
+import { loginSchema } from "../validator";
 
-export async function login(formData: FormData) {
-  const password = String(formData.get("password") ?? "");
-  if (!(await passwordMatches(password))) redirect("/admin/login?error=1");
+export type LoginState = { error?: string };
 
+export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const parsed = loginSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+
+  if (!(await passwordMatches(parsed.data.password))) {
+    return { error: "That password isn't right. Try again." };
+  }
+
+  
   const jar = await cookies();
   jar.set(ADMIN_COOKIE, await sessionToken(), {
     httpOnly: true,
@@ -20,6 +28,7 @@ export async function login(formData: FormData) {
     path: "/admin",
     maxAge: 60 * 60 * 12,
   });
+  console.log("sessioon is gonna be created", jar);
   redirect("/admin");
 }
 
